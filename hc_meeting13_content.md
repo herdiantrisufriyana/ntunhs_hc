@@ -53,7 +53,7 @@ Clinical research often starts with a question like "Does X affect Y?" To answer
 
 | Clinical question | Exposure (group variable) | Outcome (what to compare) | Comparison |
 |-------------------|--------------------------|---------------------------|------------|
-| Do patients with high comorbidity have higher readmission rates? | high_comorbidity (Yes vs No) | readmission_30d | Proportion of readmission in each group |
+| Do patients with high comorbidity have higher readmission rates? | high_comorbidity (1 vs 0) | readmission_30d | Proportion of readmission in each group |
 | Does ICU stay increase readmission risk? | icu_stay (Yes vs No) | readmission_30d | Proportion of readmission in each group |
 | Do emergency admissions have longer hospital stays? | admission_type (Emergency vs Elective) | length_of_stay | Mean/median length_of_stay in each group |
 
@@ -66,7 +66,7 @@ Clinical research often starts with a question like "Does X affect Y?" To answer
 
 **Example walkthrough:** "Do patients with high comorbidity have higher readmission rates?"
 
-- Split patients into two groups: high_comorbidity = Yes vs high_comorbidity = No
+- Split patients into two groups: high_comorbidity = 1 vs high_comorbidity = 0
 - Count readmission_30d = Yes in each group
 - If 25% of the high-comorbidity group is readmitted vs 12% of the low-comorbidity group, is this difference real or due to confounding (e.g., high-comorbidity patients are also older)?
 
@@ -80,14 +80,14 @@ Clinical research often starts with a question like "Does X affect Y?" To answer
 
 **Widgets:** Select Rows (x3), Data Table (x6)
 
-This step creates three comparison groups from the cleaned dataset. Each **Select Rows** widget splits the data into two groups via its **Matching Data** and **Remaining Data** outputs.
+This step creates three comparison groups from the cleaned dataset. Each **Select Rows** widget splits the data into two groups via its **Matching Data** and **Unmatched Data** outputs.
 
 **2a. High vs low comorbidity**
 
 1. Connect your cleaned data (from Meeting 12) → **Select Rows** (label it "High vs Low Comorbidity") via **Data**
-   - Add condition: **high_comorbidity** is equal to **Yes**
+   - Add condition: **high_comorbidity** is equal to **1**
 2. Connect **High vs Low Comorbidity** → **Data Table** (label it "High Comorbidity Group") via **Matching Data → Data**
-3. Connect **High vs Low Comorbidity** → **Data Table** (label it "Low Comorbidity Group") via **Remaining Data → Data**
+3. Connect **High vs Low Comorbidity** → **Data Table** (label it "Low Comorbidity Group") via **Unmatched Data → Data**
 4. Open both Data Tables — note the group sizes (number of rows in each)
 
 **2b. ICU vs non-ICU**
@@ -95,7 +95,7 @@ This step creates three comparison groups from the cleaned dataset. Each **Selec
 5. Connect your cleaned data → **Select Rows** (label it "ICU vs Non-ICU") via **Data**
    - Add condition: **icu_stay** is equal to **Yes**
 6. Connect **ICU vs Non-ICU** → **Data Table** (label it "ICU Group") via **Matching Data → Data**
-7. Connect **ICU vs Non-ICU** → **Data Table** (label it "Non-ICU Group") via **Remaining Data → Data**
+7. Connect **ICU vs Non-ICU** → **Data Table** (label it "Non-ICU Group") via **Unmatched Data → Data**
 8. Open both Data Tables — note the group sizes
 
 **2c. Emergency vs elective admission**
@@ -103,12 +103,12 @@ This step creates three comparison groups from the cleaned dataset. Each **Selec
 9. Connect your cleaned data → **Select Rows** (label it "Emergency vs Elective") via **Data**
    - Add condition: **admission_type** is equal to **Emergency**
 10. Connect **Emergency vs Elective** → **Data Table** (label it "Emergency Group") via **Matching Data → Data**
-11. Connect **Emergency vs Elective** → **Data Table** (label it "Elective Group") via **Remaining Data → Data**
+11. Connect **Emergency vs Elective** → **Data Table** (label it "Elective Group") via **Unmatched Data → Data**
 12. Open both Data Tables — note the group sizes
 
 **Check these:**
 - Are the group sizes reasonably balanced? Very unequal groups (e.g., 95% vs 5%) may limit statistical power
-- Do the group definitions match your clinical expectations? (e.g., high_comorbidity = Yes should correspond to patients with charlson_score above the threshold set in Meeting 12)
+- Do the group definitions match your clinical expectations? (e.g., high_comorbidity = 1 should correspond to patients with charlson_score >= 3 as set in Meeting 11)
 
 [Back to Table of Contents](#table-of-contents)
 
@@ -281,7 +281,7 @@ Adjusting for confounders in a regression model assumes the association is the s
 
 **Why stratify?**
 
-- A regression model gives one overall OR — but the OR might differ between elderly and young patients
+- A regression model gives one overall OR — but the OR might differ between elderly and younger patients
 - Stratification splits the data into subgroups and runs the same analysis within each
 - If results are consistent across strata, the overall OR is a fair summary
 - If results differ across strata, the overall OR is misleading
@@ -302,7 +302,7 @@ Adjusting for confounders in a regression model assumes the association is the s
 
 **In this session:**
 
-- We will stratify by **age_group** (e.g., elderly vs young)
+- We will stratify by **age_group** (e.g., elderly vs younger)
 - Run the same comparison (ICU vs readmission, or comorbidity vs readmission) within each age stratum
 - Check whether the association is consistent or modified by age
 
@@ -319,17 +319,18 @@ This step splits the data by age_group and repeats the visual and logistic regre
 **7a. Split data by age group**
 
 1. Connect your cleaned data → **Select Rows** (label it "Select Elderly Patients") via **Data**
-   - Add condition: **age_group** is equal to **Elderly**
-2. Connect your cleaned data → **Select Rows** (label it "Select Young Patients") via **Data**
-   - Add condition: **age_group** is not equal to **Elderly**
-   - (This captures all non-elderly patients)
+   - Add condition: **age_group** is equal to **65-79**
+   - Add condition (OR): **age_group** is equal to **80+**
+2. Connect your cleaned data → **Select Rows** (label it "Select Younger Patients") via **Data**
+   - Add condition: **age_group** is equal to **18-44**
+   - Add condition (OR): **age_group** is equal to **45-64**
 
 **7b. Visual comparison within each stratum**
 
 3. Connect **Select Elderly Patients** → **Box Plot** (label it "Box Plot: Elderly") via **Matching Data → Data**
    - Select variable: **length_of_stay**
    - Set **Subgroups** to **icu_stay**
-4. Connect **Select Young Patients** → **Box Plot** (label it "Box Plot: Young") via **Matching Data → Data**
+4. Connect **Select Younger Patients** → **Box Plot** (label it "Box Plot: Younger") via **Matching Data → Data**
    - Select variable: **length_of_stay**
    - Set **Subgroups** to **icu_stay**
 5. Compare the two Box Plots:
@@ -348,15 +349,15 @@ This step splits the data by age_group and repeats the visual and logistic regre
 9. Connect **LR: Elderly Stratum** → **Data Table** (label it "Coefficients: Elderly") via **Coefficients → Data**
 10. Connect **Coefficients: Elderly** → **Formula** (label it "OR: Elderly") via **Selected Data → Data**
     - Add new feature: **OR = exp(coefficient)**
-11. Connect **Select Young Patients** → **Select Columns** (label it "Select Variables: Young") via **Matching Data → Data**
+11. Connect **Select Younger Patients** → **Select Columns** (label it "Select Variables: Younger") via **Matching Data → Data**
     - Move **icu_stay** to **Features**
     - Move **readmission_30d** to **Target**
     - Move all other variables to **Meta**
-12. Drag **Logistic Regression** (label it "LR: Young Stratum") onto the canvas
+12. Drag **Logistic Regression** (label it "LR: Younger Stratum") onto the canvas
     - Set **Regularization** to **No regularization**
-13. Connect **Select Variables: Young** → **LR: Young Stratum** via **Data**
-14. Connect **LR: Young Stratum** → **Data Table** (label it "Coefficients: Young") via **Coefficients → Data**
-15. Connect **Coefficients: Young** → **Formula** (label it "OR: Young") via **Selected Data → Data**
+13. Connect **Select Variables: Younger** → **LR: Younger Stratum** via **Data**
+14. Connect **LR: Younger Stratum** → **Data Table** (label it "Coefficients: Younger") via **Coefficients → Data**
+15. Connect **Coefficients: Younger** → **Formula** (label it "OR: Younger") via **Selected Data → Data**
     - Add new feature: **OR = exp(coefficient)**
 
 **7d. Compare stratum-specific ORs**
@@ -366,7 +367,7 @@ This step splits the data by age_group and repeats the visual and logistic regre
 | Stratum | OR for icu_stay | Interpretation |
 |---------|----------------|----------------|
 | Elderly | ? | ICU effect on readmission in elderly patients |
-| Young | ? | ICU effect on readmission in young patients |
+| Younger | ? | ICU effect on readmission in younger patients |
 
 17. Discuss the results:
 
