@@ -116,46 +116,38 @@ This step creates three comparison groups from the cleaned dataset. Each **Selec
 
 ## Session 3: Hands-on — Visual Group Comparisons (10 min)
 
-**Widgets:** Box Plot (x3), Distributions (x3)
+Before running any formal test, visually inspect the differences between groups. Reuse the **Box Plot**, **Distributions**, and **Mosaic Display** widgets already connected to Cleaned Data from Meeting 12 — just change their settings.
 
-Before running any formal test, visually inspect the differences between groups. This step connects each comparison group's Data Tables to Box Plot and Distributions widgets.
+**3a. Box Plot — compare length_of_stay across groups**
 
-**3a. Compare lab values and length_of_stay between high vs low comorbidity**
+1. Open the existing **Box Plot** widget
+2. Select variable: **length_of_stay**
+3. Change **Subgroups** to **high_comorbidity** — is length of stay different between 1 vs 0?
+4. Change **Subgroups** to **icu_stay** — is length of stay different between ICU and non-ICU?
+5. Change **Subgroups** to **admission_type** — do emergency patients stay longer than elective?
 
-1. Connect **High Comorbidity Group** → **Box Plot** (label it "Box Plot: Comorbidity Comparison") via **Data**
-   - Select variable: **length_of_stay**
-   - Group by: leave ungrouped (this shows a single group)
-2. To see both groups side by side, connect your cleaned data → **Box Plot** directly via **Data**
-   - Select variable: **length_of_stay**
-   - Set **Subgroups** to **high_comorbidity**
-   - This shows two side-by-side box plots: Yes vs No
-3. Connect your cleaned data → **Distributions** (label it "Distributions: Comorbidity") via **Data**
-   - Select variable: **readmission_30d**
-   - Set **Split by** to **high_comorbidity**
-   - Compare the proportion of readmission_30d = Yes in each group
+**3b. Distributions — compare readmission proportions**
 
-**3b. Compare ICU vs non-ICU**
+6. Open the existing **Distributions** widget
+7. Select variable: **readmission_30d**
+8. Make sure **Stack columns** is **unchecked**
+9. Change **Split by** to **high_comorbidity** — is the proportion of readmission_30d = Yes higher in the high comorbidity group?
+10. Change **Split by** to **icu_stay** — are ICU patients readmitted more?
+11. Change **Split by** to **admission_type** — are emergency admissions readmitted more?
 
-4. Connect your cleaned data → **Box Plot** (label it "Box Plot: ICU Comparison") via **Data**
-   - Select variable: **length_of_stay**
-   - Set **Subgroups** to **icu_stay**
-5. Connect your cleaned data → **Distributions** (label it "Distributions: ICU") via **Data**
-   - Select variable: **readmission_30d**
-   - Set **Split by** to **icu_stay**
+**3c. Mosaic Display — see deviation strength**
 
-**3c. Compare emergency vs elective**
-
-6. Connect your cleaned data → **Box Plot** (label it "Box Plot: Admission Type") via **Data**
-   - Select variable: **length_of_stay**
-   - Set **Subgroups** to **admission_type**
-7. Connect your cleaned data → **Distributions** (label it "Distributions: Admission Type") via **Data**
-   - Select variable: **readmission_30d**
-   - Set **Split by** to **admission_type**
+12. Open the existing **Mosaic Display** widget
+13. Set **Interior Coloring** to **(Pearson residuals)**
+14. Set variables to **readmission_30d** and **high_comorbidity** — check tile colors for deviation
+15. Change to **readmission_30d** and **icu_stay**
+16. Change to **readmission_30d** and **admission_type**
 
 **Check these:**
 - Do the box plots show a visible difference in length_of_stay between groups?
 - In the Distributions widget, is the proportion of readmission_30d = Yes higher in one group?
-- Which comparison shows the largest visual difference?
+- In the Mosaic Display, which pair shows the darkest blue/red tiles (strongest association)?
+- Which comparison shows the largest visual difference across all three widgets?
 
 [Back to Table of Contents](#table-of-contents)
 
