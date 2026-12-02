@@ -116,9 +116,18 @@ This step creates three comparison groups from the cleaned dataset. Each **Selec
 
 ## Session 3: Hands-on — Visual Group Comparisons (10 min)
 
-Before running any formal test, visually inspect the differences between groups. Reuse the **Box Plot**, **Distributions**, and **Mosaic Display** widgets already connected to Cleaned Data from Meeting 12 — just change their settings.
+Before running any formal test, visually inspect the differences between groups. The numeric flags (`high_comorbidity`, `diabetes_flag`, `leukocytosis`, `anemia`, `hypertension`) were created as Numeric (1/0) in Meeting 11, but the **Subgroups** and **Split by** dropdowns only show categorical variables. First convert them, then reuse the Meeting 12 visualization widgets.
 
-**3a. Box Plot — compare length_of_stay across groups**
+**3a. Convert numeric flags to categorical**
+
+1. Drag an **Edit Domain** widget onto the canvas
+2. Connect **Cleaned Data** → **Edit Domain** via **Data → Data**
+3. In Edit Domain, find `high_comorbidity` — change its type from **Numeric** to **Categorical**
+4. Do the same for `diabetes_flag`, `leukocytosis`, `anemia`, `hypertension`
+5. Click **Apply**
+6. Reconnect the existing **Box Plot**, **Distributions**, **Scatter Plot**, and **Mosaic Display** widgets from **Edit Domain** instead of from **Cleaned Data** (remove the old connections, draw new ones from Edit Domain)
+
+**3b. Box Plot — compare length_of_stay across groups**
 
 1. Open the existing **Box Plot** widget
 2. Select variable: **length_of_stay**
