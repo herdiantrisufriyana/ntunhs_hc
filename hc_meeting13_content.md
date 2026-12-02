@@ -320,11 +320,9 @@ This step splits the data by age_group and repeats the visual and logistic regre
 **7a. Split data by age group**
 
 1. Connect your cleaned data → **Select Rows** (label it "Select Elderly Patients") via **Data**
-   - Add condition: **age_group** is equal to **65-79**
-   - Add condition (OR): **age_group** is equal to **80+**
+   - Add condition: **age** **is at least** **65**
 2. Connect your cleaned data → **Select Rows** (label it "Select Younger Patients") via **Data**
-   - Add condition: **age_group** is equal to **18-44**
-   - Add condition (OR): **age_group** is equal to **45-64**
+   - Add condition: **age** **is below** **65**
 
 **7b. Visual comparison within each stratum**
 
