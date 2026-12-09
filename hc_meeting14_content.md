@@ -215,9 +215,10 @@ No additional add-ons are required beyond the default Orange installation.
 
 **Examine confusion matrices:**
 
-11. Open the **Test and Score** widget and click on each model row
-    - The confusion matrix is displayed at the bottom of the Test and Score widget
-    - For each model, note the values of TP, FP, TN, FN
+13. Drag a **Confusion Matrix** widget onto the canvas
+14. Connect **Test and Score** → **Confusion Matrix** via **Evaluation Results → Evaluation Results**
+15. In the Confusion Matrix widget, select each model (Logistic Regression, then Tree) to see its TP, FP, TN, FN values
+    - Rows = predicted class, columns = actual class (matching the table in Session 4)
 
 **Clinical interpretation exercise:**
 
