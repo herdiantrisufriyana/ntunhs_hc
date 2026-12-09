@@ -83,8 +83,8 @@ No additional add-ons are required beyond the default Orange installation.
 1. Connect your cleaned data output (from Meeting 13) to **Data Sampler**
    - Set sampling type to **Fixed proportion of data**
    - Set the proportion to **70%**
-   - Check **Stratify sample by: readmission_30d** — this ensures both the development and validation sets have the same proportion of readmitted patients
-   - Check **Replicable sampling** so results are reproducible
+   - Check **Replicable (deterministic) sampling** so results are reproducible
+   - Check **Stratify sample (when possible)** — this automatically stratifies by the Target variable (`readmission_30d`), ensuring both sets have the same proportion of readmitted patients. There is no field to select which variable — it always uses the Target set in the File widget.
 
 2. Connect **Data Sampler** → **Data Table** (label it "Development Set") via **Data Sample → Data**
    - This output contains the 70% development (training) data
