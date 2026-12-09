@@ -180,10 +180,10 @@ No additional add-ons are required beyond the default Orange installation.
 
 - **Confusion matrix** in clinical terms:
 
-| | Predicted: Readmitted | Predicted: Not Readmitted |
+| | Actual: Readmitted | Actual: Not Readmitted |
 |---|---|---|
-| **Actual: Readmitted** | True Positive (TP) — correctly identified at-risk patient | False Negative (FN) — missed at-risk patient |
-| **Actual: Not Readmitted** | False Positive (FP) — unnecessary alert | True Negative (TN) — correctly identified low-risk patient |
+| **Predicted: Readmitted** | True Positive (TP) — correctly identified at-risk patient | False Positive (FP) — unnecessary alert |
+| **Predicted: Not Readmitted** | False Negative (FN) — missed at-risk patient | True Negative (TN) — correctly identified low-risk patient |
 
 - From the confusion matrix:
   - Sensitivity = TP / (TP + FN) — "Of all readmitted patients, how many did we catch?"
