@@ -232,12 +232,26 @@ For each model, calculate:
 Consider these factors:
 - Which model has higher sensitivity? (Important: we want to catch at-risk patients)
 - Which model has higher AUC? (Overall discrimination ability)
-- Which model is more interpretable? (Clinicians need to trust and understand the model)
-  - Logistic regression provides coefficients — "each additional point on charlson_score increases readmission odds by X%"
-  - Decision tree provides visual rules — "if length_of_stay > 7 and icu_stay = yes, then high risk"
+- Which model is more interpretable? (Clinicians need to trust and understand the model — see the steps below)
 - For a bedside clinical decision support tool, interpretability may matter as much as raw performance
 
-> **Recall Meeting 13:** The associations you found (e.g., higher charlson_score in readmitted patients) now appear as the driving factors in these prediction models. The logistic regression coefficients quantify the strength of each association after adjusting for all other variables simultaneously.
+**Inspect Logistic Regression coefficients:**
+
+16. Connect **Data Sampler** → **Logistic Regression** via **Data Sample → Data** (this trains the model on the full development set)
+17. Connect **Logistic Regression** → **Data Table** (label it "LR Coefficients") via **Coefficients → Data**
+18. Open the coefficients table — each row shows a predictor and its coefficient
+19. Connect **LR Coefficients** → **Formula** (label it "Compute OR") via **Selected Data → Data**
+    - Click **New** → **Numeric** → name: `OR` → expression: `exp(coefficient)`
+    - This converts each coefficient to an odds ratio — e.g., if charlson_score has coefficient 0.3, OR = exp(0.3) = 1.35, meaning each additional point increases readmission odds by 35%
+
+**Inspect Decision Tree rules:**
+
+20. Connect **Data Sampler** → **Tree** via **Data Sample → Data** (this trains the model on the full development set)
+21. Drag a **Tree Viewer** widget onto the canvas
+22. Connect **Tree** → **Tree Viewer** via **Model → Tree**
+23. The Tree Viewer displays the decision rules as a visual tree diagram — each node shows the split variable and threshold (e.g., "charlson_score > 3"), and each leaf shows the predicted class and patient count
+
+> **Recall Meeting 13:** The associations you found (e.g., higher charlson_score in readmitted patients) now appear as the driving factors in these prediction models. The logistic regression coefficients quantify the strength of each association after adjusting for all other variables simultaneously. The decision tree splits show which thresholds best separate readmitted from non-readmitted patients.
 
 **Check these:**
 - Do both ROC curves clearly separate from the diagonal (random) line?
