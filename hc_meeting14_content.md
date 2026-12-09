@@ -282,21 +282,21 @@ Consider these factors:
     - This sends the development set as training data — the learner trains on this data
 
 15. Connect **Data Sampler** → **Predictions** via **Remaining Data → Data**
+16. Configure the Predictions widget:
+    - **Show probabilities for**: **Yes**
+    - Check **Show classification errors** — highlights misclassified patients
+    - Check **Show performance scores** — displays validation metrics (AUC, CA, F1, Prec, Recall, MCC) at the bottom
+    - **Target class**: **Yes**
 
 **Inspect predictions on the validation set:**
 
-16. Connect **Predictions** → **Data Table** (label it "Validation Predictions") via **Predictions → Data**
-    - Each row shows the patient's actual readmission_30d value and the model's predicted probability
+17. Each row shows the patient's actual readmission_30d value and the model's predicted probability for Yes
     - Sort by predicted probability (descending) — the patients at the top are those the model considers highest risk
+    - Rows with classification errors are highlighted — inspect these to understand what the model gets wrong
 
 **Compare development vs. validation performance:**
 
-17. To get a formal AUC on the validation set, set up a second **Test and Score** widget:
-    - Connect the chosen learner → **Test and Score** (label it "Validation Evaluation") via **Learner → Learner**
-    - Connect **Data Sampler** → **Validation Evaluation** via **Data Sample → Data** (training data)
-    - Connect **Data Sampler** → **Validation Evaluation** via **Remaining Data → Test Data**
-    - Set evaluation method to **Test on test data**
-    - Compare the validation AUC to the cross-validated development AUC from Session 3
+18. Read the performance scores at the bottom of the Predictions widget — compare the validation AUC to the cross-validated development AUC from Session 3
 
 **Interpreting the AUC comparison:**
 
