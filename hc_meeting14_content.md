@@ -38,7 +38,7 @@ Continue from the Meeting 13 workflow. You should have a cleaned dataset loaded 
 
 - **Continuous**: age, charlson_score, length_of_stay, wbc, hemoglobin, creatinine, hba1c, systolic_bp, heart_rate, n_medications
 - **Categorical**: sex, admission_type, icu_stay, plus any derived flags from Meeting 13
-- **Target**: readmission_30d (binary: 0 = not readmitted, 1 = readmitted within 30 days)
+- **Target**: readmission_30d (binary: No = not readmitted, Yes = readmitted within 30 days)
 
 Ensure your data has been through the preprocessing steps from Meeting 13 (missing value handling, feature selection, association testing). The output of your cleaned pipeline should be connected to the starting point of this session.
 
@@ -133,7 +133,7 @@ No additional add-ons are required beyond the default Orange installation.
 9. Open **Test and Score** and set:
    - Evaluation method: **Cross validation**
    - Number of folds: **5**
-   - Target class: **readmission_30d = 1** (we care about predicting readmission)
+   - **Evaluation results for target**: select **Yes** from the dropdown (we care about predicting readmission, not non-readmission)
 
 **Read the results table:**
 
