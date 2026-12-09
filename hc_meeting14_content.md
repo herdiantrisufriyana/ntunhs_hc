@@ -250,7 +250,13 @@ Copy the same 3-widget chain from Meeting 13's adjusted model flow:
 20. Connect **Data Sampler** → **Tree** via **Data Sample → Data** (this trains the model on the full development set)
 21. Drag a **Tree Viewer** widget onto the canvas
 22. Connect **Tree** → **Tree Viewer** via **Model → Tree**
-23. The Tree Viewer displays the decision rules as a visual tree diagram — each node shows the split variable and threshold (e.g., "charlson_score > 3"), and each leaf shows the predicted class and patient count
+23. Configure the Tree Viewer:
+    - **Depth**: **Unlimited** (show the full tree)
+    - **Edge width**: **Relative to parent** (thicker edges = more patients flowing through that branch)
+    - **Target class**: **Yes** (color nodes by readmission probability — darker = higher risk)
+    - **Node labels**: **patient_id** (shows the count of patients in each node)
+    - Uncheck **Show details in non-leaves**
+24. Read the tree: each node shows the split variable and threshold (e.g., "charlson_score > 3"), and each leaf shows the predicted class and patient count
 
 > **Recall Meeting 13:** The associations you found (e.g., higher charlson_score in readmitted patients) now appear as the driving factors in these prediction models. The logistic regression coefficients quantify the strength of each association after adjusting for all other variables simultaneously. The decision tree splits show which thresholds best separate readmitted from non-readmitted patients.
 
