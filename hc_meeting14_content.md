@@ -113,8 +113,10 @@ No additional add-ons are required beyond the default Orange installation.
    - Use default settings (regularization type: Ridge L2)
    - Logistic regression is the standard approach for clinical prediction — it estimates the probability of the outcome as a weighted sum of predictors, passed through a sigmoid function
 
-5. Drag a **Tree** widget onto the canvas
-   - Use default settings (or set max depth to 5 to prevent overly complex trees)
+5. Drag a **Tree** widget onto the canvas and configure:
+   - Check **Induce binary tree** — each node splits into exactly 2 branches, more interpretable for clinical use
+   - Check **Min. number of instances in leaves**: set to **20** — with ~45 readmission events in the dev set, this prevents leaves with too few patients for a stable risk estimate
+   - Check **Limit the maximal tree depth to**: set to **4** — depth 4 allows up to 16 leaves, which combined with min 20 instances produces a tree with ~8-12 actual leaves. Deeper trees risk overfitting with this sample size.
    - Decision trees split patients into groups based on threshold values (e.g., "if charlson_score > 3 and length_of_stay > 7 days, then high risk")
 
 **Connect to Test and Score:**
