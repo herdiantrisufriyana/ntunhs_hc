@@ -203,9 +203,15 @@ No additional add-ons are required beyond the default Orange installation.
 **Visualize ROC curves:**
 
 10. Connect **Test and Score** → **ROC Analysis** via **Evaluation Results → Evaluation Results**
-    - The ROC Analysis widget displays the ROC curve for each model (Logistic Regression and Tree) on the same plot
+11. Configure the ROC Analysis left panel:
+    - **Target**: select **Yes**
+    - **Classifiers**: select both **Logistic Regression** and **Tree** (hold Ctrl/Cmd to select both)
+    - **Curves**: set to **Merge Predictions from Folds**
+    - Check **Default threshold (0.5) point**
+    - Uncheck **Show convex ROC curves**, **Show ROC convex hull**, and **Show performance line**
+12. Read the ROC plot:
     - The model with the curve closer to the upper-left corner has better discrimination
-    - Compare the AUC values shown in the legend
+    - Compare the AUC values shown on the curves
 
 **Examine confusion matrices:**
 
