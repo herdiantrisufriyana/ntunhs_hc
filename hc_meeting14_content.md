@@ -282,8 +282,6 @@ Consider these factors:
     - This sends the development set as training data — the learner trains on this data
 
 15. Connect **Data Sampler** → **Predictions** via **Remaining Data → Data**
-    - Alternative approach: connect **Remaining Data** to a separate **Test and Score** widget along with the learner, using "Test on test data" mode
-    - For direct inspection: connect the chosen learner and both Data Sampler outputs to **Predictions**
 
 **Inspect predictions on the validation set:**
 
