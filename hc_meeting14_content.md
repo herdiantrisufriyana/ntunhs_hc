@@ -227,14 +227,6 @@ For each model, calculate:
 - Specificity = TN / (TN + FP)
 - Positive Predictive Value = TP / (TP + FP)
 
-**Discussion — Which model for a hospital readmission alert system?**
-
-Consider these factors:
-- Which model has higher sensitivity? (Important: we want to catch at-risk patients)
-- Which model has higher AUC? (Overall discrimination ability)
-- Which model is more interpretable? (Clinicians need to trust and understand the model — see the steps below)
-- For a bedside clinical decision support tool, interpretability may matter as much as raw performance
-
 **Inspect Logistic Regression coefficients:**
 
 Copy the same 3-widget chain from Meeting 13's adjusted model flow:
@@ -260,9 +252,16 @@ Copy the same 3-widget chain from Meeting 13's adjusted model flow:
 
 > **Recall Meeting 13:** The associations you found (e.g., higher charlson_score in readmitted patients) now appear as the driving factors in these prediction models. The logistic regression coefficients quantify the strength of each association after adjusting for all other variables simultaneously. The decision tree splits show which thresholds best separate readmitted from non-readmitted patients.
 
+**Discussion — Which model for a hospital readmission alert system?**
+
+Consider these factors:
+- Which model has higher sensitivity? (Important: we want to catch at-risk patients)
+- Which model has higher AUC? (Overall discrimination ability)
+- Which model is more interpretable? (Clinicians need to trust and understand the model — see the steps above)
+- For a bedside clinical decision support tool, interpretability may matter as much as raw performance
+
 **Check these:**
 - Do both ROC curves clearly separate from the diagonal (random) line?
-- Which model has more false negatives (missed readmissions)?
 - If you had to choose one model for clinical deployment, which would you choose and why?
 
 [Back to Table of Contents](#table-of-contents)
