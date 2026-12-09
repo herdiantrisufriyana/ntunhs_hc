@@ -237,12 +237,13 @@ Consider these factors:
 
 **Inspect Logistic Regression coefficients:**
 
-16. Connect **Data Sampler** → **Logistic Regression** via **Data Sample → Data** (this trains the model on the full development set)
-17. Connect **Logistic Regression** → **Data Table** (label it "LR Coefficients") via **Coefficients → Data**
-18. Open the coefficients table — each row shows a predictor and its coefficient
-19. Connect **LR Coefficients** → **Formula** (label it "Compute OR") via **Selected Data → Data**
+Copy the same 3-widget chain from Meeting 13's adjusted model flow:
+
+16. Connect **Logistic Regression** → **Data Table** (label it "LR Coefficients") via **Coefficients → Data**
+17. Connect **LR Coefficients** → **Formula** (label it "Compute OR") via **Selected Data → Data**
     - Click **New** → **Numeric** → name: `OR` → expression: `exp(coefficient)`
-    - This converts each coefficient to an odds ratio — e.g., if charlson_score has coefficient 0.3, OR = exp(0.3) = 1.35, meaning each additional point increases readmission odds by 35%
+18. Connect **Compute OR** → **Data Table** (label it "OR Table") via **Data → Data**
+    - Each row shows a predictor, its coefficient, and its OR — e.g., if charlson_score has coefficient 0.3, OR = exp(0.3) = 1.35, meaning each additional point increases readmission odds by 35%
 
 **Inspect Decision Tree rules:**
 
